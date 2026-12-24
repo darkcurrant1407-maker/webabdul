@@ -1,19 +1,972 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Abdulsalamarts Portfolio Website</title>
-    <meta property="og:image" content="https://bolt.new/static/og_default.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://bolt.new/static/og_default.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:ital,wght@1,600;1,700;1,800&display=swap" rel="stylesheet" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#07050d" />
+<meta name="description" content="Abdulsalamarts: 2D/3D artist and animator for musicians and DJs. Cover art, animated covers, music videos, DJ loops and visualizers. Sound, Seen." />
+<meta name="author" content="Abdulsalamarts" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://abdulsalamarts.pages.dev/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Abdulsalamarts" />
+<meta property="og:title" content="Abdulsalamarts | Sound, Seen." />
+<meta property="og:description" content="2D/3D art and animation for musicians and DJs: cover art, animated covers, music videos, DJ loops and visualizers." />
+<meta property="og:url" content="https://abdulsalamarts.pages.dev/" />
+<meta property="og:image" content="https://abdulsalamarts.pages.dev/assets/work/hero.webp" />
+<meta property="og:image:alt" content="Cover art by Abdulsalamarts: a figure leaping above a crowd under a purple and pink cloudy sky" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Abdulsalamarts | Sound, Seen." />
+<meta name="twitter:description" content="2D/3D art and animation for musicians and DJs: cover art, animated covers, music videos, DJ loops and visualizers." />
+<meta name="twitter:image" content="https://abdulsalamarts.pages.dev/assets/work/hero.webp" />
+<link rel="icon" type="image/webp" href="assets/work/p20.webp" />
+<link rel="apple-touch-icon" href="assets/work/p20.webp" />
+<link rel="preload" as="image" href="assets/work/hero.webp" fetchpriority="high" />
+<title>Abdulsalamarts | Sound, Seen. | 2D/3D Animator for Musicians &amp; DJs</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Abdulsalamarts",
+  "slogan": "Sound, Seen.",
+  "description": "2D/3D artist and animator for musicians and DJs. Cover art, animated covers, music videos, DJ loops and visualizers.",
+  "url": "https://abdulsalamarts.pages.dev/",
+  "image": "https://abdulsalamarts.pages.dev/assets/work/hero.webp",
+  "sameAs": [
+    "https://www.instagram.com/nurudeenabdulsalamkor/",
+    "https://t.me/abdulsalamarts",
+    "https://www.fiverr.com/s/d0D9dR6",
+    "https://discord.gg/3PBKbxM"
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07050d; --bg2:#0d0919; --card:#120d22; --line:#ffffff1f;
+    --ink:#f5f2ff; --muted:#c9c0e4; --dim:#9a8fc0;
+    --violet:#a78bfa; --pink:#ec4899; --orange:#fb923c;
+    --grad:linear-gradient(92deg,#8b5cf6,#ec4899 55%,#f97316);
+    --radius:22px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Archivo",system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+  /* ---------- Nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(7,5,13,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+  .logo{font-weight:900;letter-spacing:.14em;font-size:15px;text-decoration:none;white-space:nowrap}
+  .logo em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nav-links{display:flex;align-items:center;gap:26px}
+  .nav-links a{text-decoration:none;font-weight:600;font-size:15px;color:var(--muted);padding:8px 2px}
+  .nav-links a:hover{color:var(--ink)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--grad);color:#fff;text-decoration:none;font-weight:800;
+    padding:14px 26px;border-radius:999px;border:0;cursor:pointer;font-size:16px;
+    font-family:inherit;min-height:48px;transition:transform .15s ease,filter .15s ease;
+  }
+  .btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;border:1px solid #ffffff55;color:var(--ink)}
+  .btn.ghost:hover{border-color:#fff}
+  .btn.small{padding:11px 20px;font-size:15px;min-height:44px}
+  .nav-links a.btn{color:#fff;padding:11px 20px}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;isolation:isolate}
+  .hero-bg{position:absolute;inset:0;z-index:-2}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+  .hero::after{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:
+      linear-gradient(90deg,rgba(7,5,13,.92) 0%,rgba(7,5,13,.72) 46%,rgba(7,5,13,.18) 78%),
+      linear-gradient(0deg,var(--bg) 2%,transparent 34%),
+      linear-gradient(180deg,rgba(7,5,13,.55),transparent 30%);
+  }
+  .hero-in{padding-top:88px;padding-bottom:64px}
+  .eyebrow{
+    font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;
+    letter-spacing:.24em;color:var(--violet);text-transform:uppercase;margin:0 0 20px;
+  }
+  h1{
+    margin:0;font-size:clamp(64px,13vw,148px);line-height:.88;font-weight:900;font-style:italic;
+    letter-spacing:-.01em;text-transform:uppercase;
+  }
+  h1 .seen{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{font-size:clamp(18px,2.4vw,22px);line-height:1.55;color:#e6e0f7;max-width:620px;margin:26px 0 34px;font-weight:500}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px}
+  .wave{display:flex;gap:5px;align-items:center;height:74px;margin:52px 0 8px;max-width:760px}
+  .wave i{flex:1;border-radius:99px;background:linear-gradient(180deg,var(--violet),var(--pink),var(--orange));min-height:8%}
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
+    border-top:1px solid var(--line);margin-top:44px;padding-top:28px;max-width:860px;
+  }
+  .stat b{display:block;font-size:clamp(26px,4vw,38px);font-weight:900;font-style:italic}
+  .stat span{color:var(--dim);font-size:13.5px;font-weight:600;letter-spacing:.04em}
+
+  /* ---------- Marquee ---------- */
+  .marquee{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:16px 0}
+  .marquee-track{display:flex;gap:0;width:max-content;animation:scroll 26s linear infinite}
+  .marquee-track span{
+    font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.06em;
+    font-size:17px;padding-right:14px;white-space:nowrap;color:var(--muted);
+  }
+  .marquee-track span b{color:var(--pink);font-weight:900}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ---------- Sections ---------- */
+  section{padding:84px 0 8px}
+  .sec-head{max-width:760px;margin-bottom:40px}
+  h2{font-size:clamp(36px,6vw,58px);line-height:1.02;margin:0 0 16px;font-weight:900;font-style:italic;text-transform:uppercase}
+  h2 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sec-head p{color:var(--muted);font-size:18px;line-height:1.6;margin:0}
+
+  /* ---------- Work tiles ---------- */
+  .tiles{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
+  .tile{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-height:340px}
+  .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .tile:hover img{transform:scale(1.045)}
+  .tile.tall{grid-row:span 2;min-height:560px}
+  .tile .cap{
+    position:absolute;left:0;right:0;bottom:0;padding:64px 24px 22px;
+    background:linear-gradient(0deg,rgba(7,5,13,.94) 8%,transparent);
+  }
+  .tile .cap .tag{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.22em;color:var(--orange);font-weight:700;text-transform:uppercase}
+  .tile .cap h3{margin:8px 0 6px;font-size:27px;font-weight:900;font-style:italic;text-transform:uppercase;line-height:1.05}
+  .tile .cap p{margin:0;color:var(--muted);line-height:1.5;font-size:15.5px;max-width:460px}
+  .gallery-note{margin-top:22px;color:var(--muted);font-size:16px}
+  .gallery-note a{color:var(--violet);font-weight:700;text-underline-offset:3px}
+
+  /* ---------- Gallery ---------- */
+  .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+  .chip{
+    font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;min-height:44px;
+    padding:10px 18px;border-radius:999px;border:1px solid #ffffff3d;
+    background:transparent;color:var(--muted);transition:all .15s ease;
+  }
+  .chip:hover{color:var(--ink);border-color:#ffffff88}
+  .chip.active{background:var(--grad);border-color:transparent;color:#fff}
+  .chip .n{opacity:.75;font-weight:600;font-size:13px;margin-left:5px}
+  .masonry{columns:3;column-gap:18px}
+  .piece{
+    break-inside:avoid;margin:0 0 18px;border-radius:18px;overflow:hidden;position:relative;
+    border:1px solid var(--line);background:var(--card);cursor:pointer;padding:0;width:100%;
+    font-family:inherit;text-align:left;color:var(--ink);display:block;
+  }
+  .piece img{width:100%;height:auto;transition:transform .5s ease}
+  .piece:hover img{transform:scale(1.03)}
+  .piece .meta{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:13px 16px;background:linear-gradient(180deg,#150f28,var(--card));
+  }
+  .piece .meta b{font-size:16px;font-weight:800;line-height:1.25}
+  .piece .meta span{display:block;color:var(--dim);font-size:12.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-top:3px}
+  .play-badge{
+    flex:none;width:42px;height:42px;border-radius:50%;background:var(--grad);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:15px;padding-left:3px;
+  }
+  .feat-badge{
+    position:absolute;top:12px;left:12px;background:rgba(7,5,13,.82);color:var(--orange);
+    font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.18em;
+    text-transform:uppercase;padding:6px 11px;border-radius:999px;border:1px solid #fb923c66;
+  }
+  .piece.hide{display:none}
+  .gallery-note{margin-top:6px;color:var(--muted);font-size:16px}
+  .bts{columns:3;column-gap:18px}
+  .bts figure{break-inside:avoid;margin:0 0 18px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff}
+  .bts img{width:100%;height:auto}
+
+  /* ---------- About / Journey ---------- */
+  .about-copy{max-width:820px;color:var(--muted);font-size:18.5px;line-height:1.7;margin:0 0 48px}
+  .journey{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+  .journey .yr{
+    border-top:3px solid transparent;border-image:var(--grad) 1;padding-top:18px;
+  }
+  .journey .yr b{font-size:30px;font-weight:900;font-style:italic;display:block}
+  .journey .yr h3{margin:8px 0;font-size:17.5px;font-weight:800;line-height:1.3}
+  .journey .yr p{margin:0;color:var(--muted);line-height:1.6;font-size:14.5px}
+
+  /* ---------- Lightbox ---------- */
+  .lightbox{
+    position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;
+    background:rgba(4,2,10,.94);padding:20px;
+  }
+  .lightbox.open{display:flex}
+  .lb-in{max-width:min(920px,100%);width:100%;text-align:center}
+  .lb-in img,.lb-in video{max-width:100%;max-height:76vh;margin:0 auto;border-radius:16px;background:#000}
+  .lb-cap{margin-top:16px;font-weight:800;font-size:19px}
+  .lb-cap span{display:block;color:var(--dim);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
+  .lb-btn{
+    position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;
+    border:1px solid #ffffff44;background:rgba(18,13,34,.9);color:#fff;font-size:24px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;font-family:inherit;
+  }
+  .lb-prev{left:16px}.lb-next{right:16px}
+  .lb-close{top:20px;right:20px;transform:none}
+
+  /* ---------- Services ---------- */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{
+    background:linear-gradient(180deg,#150f28,var(--card));
+    border:1px solid var(--line);border-radius:var(--radius);padding:28px;
+    display:flex;flex-direction:column;transition:border-color .2s ease,transform .2s ease;
+  }
+  .card:hover{border-color:#ec489966;transform:translateY(-3px)}
+  .card .tag{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.22em;color:var(--violet);font-weight:700;text-transform:uppercase}
+  .card h3{margin:10px 0 4px;font-size:23px;font-weight:800;line-height:1.15}
+  .price{font-size:40px;font-weight:900;font-style:italic;margin:12px 0 4px}
+  .price small{font-size:14px;font-style:normal;font-weight:600;color:var(--dim);letter-spacing:.03em}
+  .card p{color:var(--muted);line-height:1.6;margin:8px 0 16px;font-size:15.5px}
+  .card ul{margin:0 0 24px;padding:0;list-style:none;color:var(--muted);font-size:15px;line-height:1.5}
+  .card ul li{padding:5px 0 5px 24px;position:relative}
+  .card ul li::before{content:"";position:absolute;left:2px;top:13px;width:9px;height:9px;border-radius:3px;background:var(--grad)}
+  .card .btn{margin-top:auto;align-self:flex-start}
+  .card.featured{border-color:#ec489988;background:linear-gradient(180deg,#241033,#150b26)}
+  .badge{
+    align-self:flex-start;background:var(--grad);color:#fff;font-size:12px;font-weight:800;
+    letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:14px;
+  }
+
+  /* ---------- Process ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:step}
+  .step{border-top:3px solid transparent;border-image:var(--grad) 1;padding-top:22px}
+  .step .num{font-size:52px;font-weight:900;font-style:italic;color:transparent;-webkit-text-stroke:1.5px var(--pink);line-height:1}
+  .step h3{margin:14px 0 8px;font-size:20px;font-weight:800}
+  .step p{margin:0;color:var(--muted);line-height:1.6;font-size:15.5px}
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:820px}
+  details{border-bottom:1px solid var(--line)}
+  summary{
+    cursor:pointer;list-style:none;padding:22px 36px 22px 0;position:relative;
+    font-size:19px;font-weight:700;min-height:44px;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:28px;font-weight:400;color:var(--pink)}
+  details[open] summary::after{content:"×"}
+  details p{margin:0 0 22px;color:var(--muted);line-height:1.65;font-size:16px;max-width:700px}
+
+  /* ---------- Booking ---------- */
+  .book-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:44px;align-items:start}
+  .book-side p{color:var(--muted);font-size:17px;line-height:1.65}
+  .contact-lines{margin-top:28px;display:grid;gap:14px}
+  .contact-lines div{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--bg2)}
+  .contact-lines .k{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.22em;color:var(--dim);text-transform:uppercase;font-weight:700}
+  .contact-lines .v{font-size:18px;font-weight:800;margin-top:4px;word-break:break-word}
+  form{background:linear-gradient(180deg,#150f28,var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+  .full{grid-column:1/-1}
+  label{display:block;font-weight:700;font-size:15px;margin-bottom:16px}
+  label .req{color:var(--pink)}
+  input,select,textarea{
+    width:100%;margin-top:8px;padding:14px 16px;border-radius:14px;min-height:50px;
+    border:1px solid #ffffff33;background:#0a0616;color:var(--ink);
+    font-family:inherit;font-size:16px;font-weight:500;
+  }
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--pink);outline-offset:1px;border-color:transparent}
+  textarea{resize:vertical;min-height:120px}
+  .form-note{color:var(--dim);font-size:14px;line-height:1.55;margin:14px 0 0}
+  .enquiry{
+    display:none;margin-top:22px;border:1px solid #ec489966;border-radius:16px;
+    background:#0a0616;padding:20px;
+  }
+  .enquiry.show{display:block}
+  .enquiry h3{margin:0 0 10px;font-size:19px}
+  .enquiry pre{
+    white-space:pre-wrap;word-break:break-word;margin:0 0 18px;color:var(--muted);
+    font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.65;
+  }
+  .enquiry .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .copied{color:var(--orange);font-weight:700;font-size:15px}
+
+  /* ---------- Footer ---------- */
+  footer{margin-top:96px;border-top:1px solid var(--line);background:var(--bg2)}
+  .foot-in{padding-top:52px;padding-bottom:44px;display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:flex-start}
+  .foot-logo{font-size:26px;font-weight:900;font-style:italic;text-transform:uppercase}
+  .foot-logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  footer p{color:var(--dim);line-height:1.65;margin:10px 0 0;font-size:15px}
+  .foot-links{display:grid;gap:10px;font-size:15.5px}
+  .foot-links a{color:var(--muted);text-decoration:none;font-weight:600;padding:4px 0}
+  .foot-links a:hover{color:var(--ink)}
+  .foot-base{border-top:1px solid var(--line);padding-top:20px;padding-bottom:20px;color:var(--dim);font-size:14px}
+
+  .reveal{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .grid{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .book-grid{grid-template-columns:1fr}
+    .tiles{grid-template-columns:1fr}
+    .tile.tall{min-height:440px}
+    .tile{min-height:320px}
+    .journey{grid-template-columns:1fr 1fr}
+    .masonry{columns:2}
+    .bts{columns:2}
+  }
+  @media (max-width:620px){
+    .nav-links a:not(.btn){display:none}
+    .hero-in{padding-top:60px;padding-bottom:48px}
+    .stats{grid-template-columns:1fr 1fr;gap:22px 18px}
+    .grid{grid-template-columns:1fr}
+    .form-grid{grid-template-columns:1fr}
+    section{padding:64px 0 4px}
+    form{padding:24px 20px}
+    .wave{height:56px}
+    .journey{grid-template-columns:1fr}
+    .lb-prev{left:6px}.lb-next{right:6px}
+    .lb-btn{width:46px;height:46px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .marquee-track{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+    .tile img,.card,.btn{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="#top">ABDULSALAM<em>ARTS</em></a>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#gallery">Portfolio</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn small" href="#book">Start a project</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg"><img src="assets/work/hero.webp" alt="Cover art by Abdulsalamarts: a figure leaping above a crowd under a purple and pink cloudy sky" fetchpriority="high"></div>
+  <div class="wrap hero-in">
+    <p class="eyebrow">2D / 3D Artist &amp; Animator for Musicians &amp; DJs</p>
+    <h1>Sound,<br><span class="seen">Seen.</span></h1>
+    <p class="lede">Cover art, animated visuals, music videos and DJ loops that make a release impossible to scroll past. Built for the drop, the stage and the feed.</p>
+    <div class="cta-row">
+      <a class="btn" href="#book">Book a visual</a>
+      <a class="btn ghost" href="#services">See services &amp; prices</a>
+    </div>
+    <div class="wave" id="wave" aria-hidden="true"></div>
+    <div class="stats">
+      <div class="stat"><b>100+</b><span>Projects delivered</span></div>
+      <div class="stat"><b>50+</b><span>Clients worldwide</span></div>
+      <div class="stat"><b>4 yrs</b><span>Art &amp; animation</span></div>
+      <div class="stat"><b>100K+</b><span>Views generated</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marquee"></div>
+</div>
+
+<main>
+  <!-- Work / formats -->
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Every piece<br><span class="grad">tells a story</span></h2>
+        <p>Real commissions, real releases. Every release competes in a feed full of thumbnails. I build the visual identity around your sound: the cover they tap, the loop they replay, the video they share.</p>
+      </div>
+      <div class="tiles">
+        <article class="tile tall reveal">
+          <img src="assets/work/p20.webp" alt="Cover art for 'Dip Remix' by Abdulsalamarts: a performer reaching up beneath a glowing halo ring" loading="lazy">
+          <div class="cap">
+            <div class="tag">Cover Art · Animated Covers</div>
+            <h3>The cover they can't ignore</h3>
+            <p>Singles, EPs and albums, with artwork designed to read at thumbnail size and stop the scroll, then brought to life as a moving loop.</p>
+          </div>
+        </article>
+        <article class="tile reveal">
+          <img src="assets/work/p14.webp" alt="Anime music visual by Abdulsalamarts: a girl stepping through a glowing portal into a dark bedroom" loading="lazy">
+          <div class="cap">
+            <div class="tag">Music Videos · AMV · Loops</div>
+            <h3>A world around your sound</h3>
+            <p>Animated music videos, anime music visuals and loops timed to your track. Tap the pieces below to watch them move.</p>
+          </div>
+        </article>
+        <article class="tile reveal">
+          <img src="assets/work/p17.webp" alt="Character design sheet by Abdulsalamarts: a blonde character with head studies and a skull necklace" loading="lazy">
+          <div class="cap">
+            <div class="tag">Character Design</div>
+            <h3>Characters people remember</h3>
+            <p>Original characters and concept art: turnarounds, expressions and mascots that carry an artist's whole campaign.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full portfolio -->
+  <section id="gallery">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>The full<br><span class="grad">portfolio</span></h2>
+        <p>All 22 pieces from the original Abdulsalamarts portfolio: cover art, anime music videos, music video animations and character design. Tap any piece to see it full size; pieces with a play button play the actual animation.</p>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filter portfolio by category"></div>
+      <div class="masonry" id="galleryGrid"></div>
+      <p class="gallery-note">Want yours here next? <a href="#book">Start a project</a>. Cover art from $50, animated covers from $80, full animated music videos from $400.</p>
+    </div>
+  </section>
+
+  <!-- About / Journey -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Motion with<br><span class="grad">intention</span></h2>
+      </div>
+      <p class="about-copy reveal">I don't just animate. I translate sound into visual emotion. Every project starts with listening: to the track, the artist, the feeling they want to leave behind. Then I build worlds that carry that feeling forward. Whether it's a 3D music video that drops you into another dimension, an animated cover that breathes on a Spotify canvas, or a cinematic AMV that turns footage into a story, the goal is always the same. Make sound something you can see.</p>
+      <div class="journey">
+        <div class="yr reveal"><b>2022</b><h3>Discovering the Craft</h3><p>Started learning 2D animation and video editing through personal AMV projects, building foundational skills in motion design and visual storytelling.</p></div>
+        <div class="yr reveal"><b>2023</b><h3>Going Professional</h3><p>Launched ABDULSALAMARTS across social platforms and began taking commissioned cover art and animation work from independent artists, building a reputation for reliable, high quality delivery.</p></div>
+        <div class="yr reveal"><b>2024</b><h3>Expanding the Toolkit</h3><p>Added 3D motion design and advanced compositing to the workflow, enabling more ambitious projects like full animated music videos and brand campaign visuals.</p></div>
+        <div class="yr reveal"><b>2025</b><h3>Growing the Client Base</h3><p>Reached over 50 clients and 100 completed projects, with work generating tens of thousands of views across platforms and repeat commissions becoming the norm.</p></div>
+        <div class="yr reveal"><b>2026</b><h3>Scaling the Vision</h3><p>Now focused on long form animated music videos and ongoing creative partnerships, helping artists build a consistent visual identity across every release.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Behind the scenes -->
+  <section id="bts">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Behind<br><span class="grad">the scenes</span></h2>
+        <p>Concept art, sketches and supporting visuals from projects past and present, where every finished piece starts.</p>
+      </div>
+      <div class="bts" id="btsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Services &amp;<br><span class="grad">starting prices</span></h2>
+        <p>No mystery quotes. Pick the format, send the song, and you get the exact price and timeline confirmed before any work begins.</p>
+      </div>
+      <div class="grid" id="serviceGrid"></div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>How booking<br><span class="grad">works</span></h2>
+        <p>Four steps from first message to release ready files. You always know the price, the direction and the deadline before we start.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="num">01</div>
+          <h3>Send the song</h3>
+          <p>Share your track link, the service you need, your deadline and your budget range using the form below.</p>
+        </div>
+        <div class="step reveal">
+          <div class="num">02</div>
+          <h3>Concept &amp; quote</h3>
+          <p>You get the visual direction, the exact price and the timeline, agreed up front, no surprises later.</p>
+        </div>
+        <div class="step reveal">
+          <div class="num">03</div>
+          <h3>Create &amp; refine</h3>
+          <p>I build the visual, you preview it, we refine the details together until it hits.</p>
+        </div>
+        <div class="step reveal">
+          <div class="num">04</div>
+          <h3>Release ready files</h3>
+          <p>Final files in the formats agreed up front for streaming, socials, Canvas style loops and stage screens.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Before you<br><span class="grad">book</span></h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>What do you need from me to start?</summary>
+          <p>Your song link (private or public), the service you want, your deadline or drop date, and any references for the mood, such as covers, videos or artists whose visual world you like. The booking form below collects all of it in one go.</p>
+        </details>
+        <details>
+          <summary>What does the full animated music video include?</summary>
+          <p>It starts at $400. Final scope depends on the video's duration, number of characters and scene complexity, so we confirm exactly what's included, and the final price, before work begins.</p>
+        </details>
+        <details>
+          <summary>How much are DJ / promo visuals?</summary>
+          <p>They're quoted per project because stage loops, visualizers and release promos vary a lot in length and complexity. Tell me the set, track or drop date in the form and I'll come back with a price and timeline.</p>
+        </details>
+        <details>
+          <summary>What files do I receive?</summary>
+          <p>The formats we agree up front for where the visual will live: streaming platforms, socials, short form loops or stage screens. If you need a specific size or format, put it in your enquiry.</p>
+        </details>
+        <details>
+          <summary>Do you make AMV edits?</summary>
+          <p>Yes. Anime music videos are part of the portfolio above. AMV edits are quoted per project depending on length and complexity, so pick “AMV Edit” in the form and tell me about the track.</p>
+        </details>
+        <details>
+          <summary>I have a release date. Can you hit it?</summary>
+          <p>Put your deadline in the form. I'll confirm honestly whether the timeline works before we start, so you're never left guessing close to drop day.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section id="book">
+    <div class="wrap">
+      <div class="book-grid">
+        <div class="book-side reveal">
+          <h2>Start a<br><span class="grad">project</span></h2>
+          <p>Every great visual starts with a conversation. Fill this in and it builds your enquiry for you. Copy it and send it as a DM, and I'll get back to you within 48 hours. Qualified enquiries (song, service, deadline, budget) get the fastest, clearest reply.</p>
+          <div class="contact-lines">
+            <div>
+              <div class="k">Instagram · DM “VISUALS”</div>
+              <div class="v"><a href="https://www.instagram.com/nurudeenabdulsalamkor/" target="_blank" rel="noopener">@nurudeenabdulsalamkor</a></div>
+            </div>
+            <div>
+              <div class="k">Telegram</div>
+              <div class="v"><a href="https://t.me/abdulsalamarts" target="_blank" rel="noopener">@abdulsalamarts</a></div>
+            </div>
+            <div>
+              <div class="k">Fiverr</div>
+              <div class="v"><a href="https://www.fiverr.com/s/d0D9dR6" target="_blank" rel="noopener">Start a project on Fiverr</a></div>
+            </div>
+            <div>
+              <div class="k">Discord</div>
+              <div class="v"><a href="https://discord.gg/3PBKbxM" target="_blank" rel="noopener">Join the Discord</a></div>
+            </div>
+          </div>
+        </div>
+
+        <form id="bookForm" novalidate>
+          <div class="form-grid">
+            <label>Your name <span class="req">*</span>
+              <input name="name" required placeholder="Artist / DJ name" autocomplete="name">
+            </label>
+            <label>Email (so I can reply) <span class="req">*</span>
+              <input name="email" type="email" required placeholder="you@example.com" autocomplete="email">
+            </label>
+            <label>Instagram / Discord handle
+              <input name="handle" placeholder="@yourhandle">
+            </label>
+            <label>Service <span class="req">*</span>
+              <select name="service" id="serviceSelect" required></select>
+            </label>
+            <label>Song link
+              <input name="song" placeholder="Private or public link" inputmode="url">
+            </label>
+            <label>Deadline / drop date
+              <input name="deadline" type="date">
+            </label>
+            <label class="full">Budget range
+              <input name="budget" placeholder="e.g. $100 to $150">
+            </label>
+            <label class="full">About the track
+              <textarea name="message" placeholder="Mood, references, characters, colours, and where the visual will be used (streaming, socials, stage…)."></textarea>
+            </label>
+          </div>
+          <button class="btn" type="submit">Build my enquiry</button>
+          <p class="form-note" id="formError" role="alert"></p>
+
+          <div class="enquiry" id="enquiryBox">
+            <h3>Your enquiry is ready</h3>
+            <pre id="enquiryText"></pre>
+            <div class="row">
+              <button class="btn small" type="button" id="copyBtn">Copy enquiry</button>
+              <span class="copied" id="copyMsg" aria-live="polite"></span>
+            </div>
+            <p class="form-note">Paste it into a DM to <strong>@nurudeenabdulsalamkor</strong> on Instagram or <strong>@abdulsalamarts</strong> on Telegram, and I'll reply with concept, price and timeline.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <div class="foot-logo">Abdulsalam<span>arts</span></div>
+        <p>Sound, Seen. 2D/3D motion design for music.<br>Cover art, animated covers, music videos and DJ visuals for artists worldwide.</p>
+      </div>
+      <div class="foot-links">
+        <a href="#work">Work</a>
+        <a href="#gallery">Full portfolio</a>
+        <a href="#about">About &amp; journey</a>
+        <a href="#bts">Behind the scenes</a>
+        <a href="#services">Services &amp; prices</a>
+        <a href="#process">Process</a>
+        <a href="#book">Start a project</a>
+      </div>
+      <div class="foot-links">
+        <span class="mono" style="color:var(--dim);font-size:12px;letter-spacing:.2em">FIND ME</span>
+        <a href="https://www.instagram.com/nurudeenabdulsalamkor/" target="_blank" rel="noopener">Instagram · @nurudeenabdulsalamkor</a>
+        <a href="https://t.me/abdulsalamarts" target="_blank" rel="noopener">Telegram · @abdulsalamarts</a>
+        <a href="https://www.fiverr.com/s/d0D9dR6" target="_blank" rel="noopener">Fiverr · Start a project</a>
+        <a href="https://discord.gg/3PBKbxM" target="_blank" rel="noopener">Discord · Join the server</a>
+      </div>
+    </div>
+    <div class="foot-base">© Abdulsalamarts · DM “VISUALS” to book your next release.</div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Portfolio piece viewer">
+  <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Close viewer">×</button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous piece">‹</button>
+  <div class="lb-in" id="lbIn"></div>
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Next piece">›</button>
+</div>
+
+<script>
+  var SERVICES = [
+    { tag:"For releases", name:"Cover Art", price:"$50 to $80", unit:"per cover",
+      desc:"Release ready artwork for singles, EPs and albums, designed to stop thumbs at thumbnail size.",
+      points:["Single, EP or album artwork","Built around your track's mood","Streaming ready delivery"] },
+    { tag:"Most booked", name:"Animated Cover", price:"$80 to $120", unit:"per cover", featured:true,
+      desc:"Your cover, moving. The loop that makes promos, teasers and Canvas style placements impossible to ignore.",
+      points:["Animated version of your cover","Loops for promos & socials","Motion timed to the hook"] },
+    { tag:"Short form", name:"15s Animation", price:"$100", unit:"flat",
+      desc:"A punchy 15 second loop for a hook, a drop or a teaser, made to be replayed and shared.",
+      points:["15 seconds of animation","Hook / drop / teaser focused","Social ready formats"] },
+    { tag:"Short form", name:"30s Animation", price:"$250", unit:"flat",
+      desc:"More story, more motion. Thirty seconds built around your track's best moment.",
+      points:["30 seconds of animation","Character & scene work","Built around your track"] },
+    { tag:"Flagship", name:"Full Animated Music Video", price:"$400", unit:"starting at",
+      desc:"A complete animated world for your song, with scope confirmed before we start: duration, characters, complexity.",
+      points:["Full animated music video","2D / 3D character animation","Scope & price agreed up front"] },
+    { tag:"Live & promo", name:"DJ / Promo Visuals", price:"Ask", unit:"quoted per project",
+      desc:"Stage loops, visualizers and release promos. Tell me the set, the track or the drop date.",
+      points:["Stage & VJ loops","Visualizers & lyric promos","Release campaign visuals"] }
+  ];
+
+  /* Services grid + form options */
+  var grid = document.getElementById("serviceGrid");
+  var select = document.getElementById("serviceSelect");
+  SERVICES.forEach(function(s){
+    var card = document.createElement("article");
+    card.className = "card reveal" + (s.featured ? " featured" : "");
+    var pts = s.points.map(function(p){ return "<li>" + p + "</li>"; }).join("");
+    card.innerHTML =
+      (s.featured ? '<div class="badge">Most booked</div>' : "") +
+      '<div class="tag">' + s.tag + "</div>" +
+      "<h3>" + s.name + "</h3>" +
+      '<div class="price">' + s.price + " <small>" + s.unit + "</small></div>" +
+      "<p>" + s.desc + "</p><ul>" + pts + "</ul>" +
+      '<button class="btn small' + (s.featured ? "" : " ghost") + '" type="button">Book this</button>';
+    card.querySelector("button").addEventListener("click", function(){
+      select.value = s.name;
+      document.getElementById("book").scrollIntoView({ behavior:"smooth" });
+    });
+    grid.appendChild(card);
+
+    var opt = document.createElement("option");
+    opt.value = s.name;
+    opt.textContent = s.name + " · " + s.price;
+    select.appendChild(opt);
+  });
+  var amv = document.createElement("option");
+  amv.value = "AMV Edit";
+  amv.textContent = "AMV Edit · quoted per project";
+  select.appendChild(amv);
+  var other = document.createElement("option");
+  other.value = "Other visual service";
+  other.textContent = "Other visual service";
+  select.appendChild(other);
+
+
+  /* Portfolio: Abdulsalam's actual pieces from the original site */
+  var CATS = [
+    { key:"all", label:"All work" },
+    { key:"cover", label:"Cover Art" },
+    { key:"amv", label:"Anime Music Videos" },
+    { key:"music", label:"Music Video Animation" },
+    { key:"character", label:"Character Design" }
+  ];
+  var CAT_LABEL = { cover:"Cover Art", amv:"Anime Music Video", music:"Music Video Animation", character:"Character Design" };
+  var WORK = [
+    { img:"p20", title:"Dip Remix", cat:"cover", featured:true, alt:"Cover art for 'Dip Remix': a performer in a black shirt reaching up beneath a glowing halo ring" },
+    { img:"p11", title:"Short Animated Visual", cat:"music", featured:true, alt:"Animated visual still: a young man in a blue jacket under a full moon and cloudy night sky" },
+    { img:"p19", title:"Short Animation", cat:"music", featured:true, video:"v19", alt:"Animation still: a man laughing in a kitchen while a woman in an apron stands at the counter" },
+    { img:"p12", title:"Short Animated Visual", cat:"music", featured:true, alt:"Animated visual still: a man standing between two dancers in a club scene" },
+    { img:"p00", title:"Cover Art", cat:"cover", alt:"Cover art: a seated man flanked by a robed figure and a red devil holding a tray of money" },
+    { img:"p01", title:"Same Sound", cat:"cover", alt:"Cover art for 'Same Sound': a man on a throne between two lions in a red room" },
+    { img:"p14", title:"Anime Music Visual", cat:"amv", video:"v14", alt:"Anime music visual still: a girl stepping through a glowing portal into a dark bedroom" },
+    { img:"p17", title:"Character Design", cat:"character", alt:"Character design sheet: a blonde character with head studies and a skull necklace" },
+    { img:"p05", title:"Bangerz", cat:"cover", alt:"Cover art for 'Bangerz': an artist in a studio chair surrounded by speakers and mixing gear" },
+    { img:"p09", title:"Loop Animation", cat:"music", video:"v09", alt:"Loop animation still: a musician in a red jacket playing keyboard, flanked by two dancing copies of himself" },
+    { img:"p02", title:"Cover Art", cat:"cover", alt:"Cover art: a man with a child and a pit bull in front of a brick wall and SUV at sunset" },
+    { img:"p18", title:"Anime Music Video", cat:"amv", video:"v18", alt:"Anime music video still: a bearded man with a scroll on his back in a forest" },
+    { img:"p15", title:"Character Design", cat:"character", alt:"Character turnaround sheet: a bearded man in a red hoodie shown from front, three quarter and side" },
+    { img:"p07", title:"The Only Games I Play", cat:"cover", alt:"Cover art for 'The Only Games I Play': a man gaming in an armchair in a colourful room" },
+    { img:"p03", title:"2D Animated Visual", cat:"music", video:"v03", alt:"Animation still: a man in a number 52 jersey beside a DJ setup outdoors" },
+    { img:"p06", title:"Killa Dill", cat:"cover", alt:"Cover art for 'Killa Dill': a masked figure in a hoodie with police in a night street behind" },
+    { img:"p10", title:"Loop Animation", cat:"music", video:"v10", alt:"Loop animation still: a man with crossed arms inside a circular fisheye room" },
+    { img:"p16", title:"2D Character", cat:"character", alt:"Character design sheet: a swordsman in a bucket hat with head studies" },
+    { img:"p04", title:"Cover Art", cat:"cover", alt:"Cover art: a man at a table covered in cash with a money counter and two women with devil horns" },
+    { img:"p13", title:"2D Music Visual", cat:"music", video:"v13", alt:"Music visual still: two men in sunglasses against an orange sunset city skyline" },
+    { img:"p08", title:"Cover Art", cat:"cover", alt:"Cover art in sketch style: a figure leaping over a crowd, drawn in pencil with one coloured character" },
+    { img:"p21", title:"Cover Art", cat:"cover", alt:"Cover art: a figure leaping above a crowd under a purple and pink cloudy sky" }
+  ];
+  var BTS = [
+    { img:"b00", alt:"Behind the scenes: portrait sketch in drawing software" },
+    { img:"b01", alt:"Behind the scenes: pencil sketch of a leaping figure over a crowd" },
+    { img:"b02", alt:"Behind the scenes: character front and back line art" },
+    { img:"b03", alt:"Behind the scenes: line art of two characters" },
+    { img:"b04", alt:"Behind the scenes: character turnaround line art" },
+    { img:"b05", alt:"Behind the scenes: chibi character sketch" },
+    { img:"b06", alt:"Behind the scenes: sketch of a guitarist under clouds" },
+    { img:"b07", alt:"Behind the scenes: line art of a performer reaching up, sketch for the Dip Remix cover" },
+    { img:"b08", alt:"Behind the scenes: line art of a performer reaching up in a room" }
+  ];
+
+  var galleryGrid = document.getElementById("galleryGrid");
+  var pieceEls = [];
+  WORK.forEach(function(w, i){
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "piece";
+    btn.setAttribute("data-cat", w.cat);
+    btn.setAttribute("aria-label", "View " + w.title + " (" + CAT_LABEL[w.cat] + ")" + (w.video ? " · plays video" : ""));
+    var img = document.createElement("img");
+    img.src = "assets/work/" + w.img + ".webp";
+    img.alt = w.alt;
+    img.loading = "lazy";
+    btn.appendChild(img);
+    if (w.featured) {
+      var fb = document.createElement("span");
+      fb.className = "feat-badge";
+      fb.textContent = "Featured";
+      btn.appendChild(fb);
+    }
+    var meta = document.createElement("span");
+    meta.className = "meta";
+    var left = document.createElement("span");
+    var b = document.createElement("b"); b.textContent = w.title;
+    var sub = document.createElement("span"); sub.textContent = CAT_LABEL[w.cat] + (w.video ? " · Video" : "");
+    left.appendChild(b); left.appendChild(sub);
+    meta.appendChild(left);
+    if (w.video) {
+      var pb = document.createElement("span");
+      pb.className = "play-badge";
+      pb.setAttribute("aria-hidden", "true");
+      pb.textContent = "▶";
+      meta.appendChild(pb);
+    }
+    btn.appendChild(meta);
+    btn.addEventListener("click", function(){ openLightbox(i); });
+    galleryGrid.appendChild(btn);
+    pieceEls.push(btn);
+  });
+
+  var filtersEl = document.getElementById("filters");
+  var chipEls = [];
+  function setFilter(key){
+    chipEls.forEach(function(c){ c.classList.toggle("active", c.getAttribute("data-key") === key); });
+    pieceEls.forEach(function(el){
+      el.classList.toggle("hide", key !== "all" && el.getAttribute("data-cat") !== key);
+    });
+  }
+  CATS.forEach(function(c){
+    var n = c.key === "all" ? WORK.length : WORK.filter(function(w){ return w.cat === c.key; }).length;
+    var chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "chip" + (c.key === "all" ? " active" : "");
+    chip.setAttribute("data-key", c.key);
+    chip.innerHTML = c.label + '<span class="n">' + n + "</span>";
+    chip.addEventListener("click", function(){ setFilter(c.key); });
+    filtersEl.appendChild(chip);
+    chipEls.push(chip);
+  });
+
+  var btsGrid = document.getElementById("btsGrid");
+  BTS.forEach(function(x){
+    var fig = document.createElement("figure");
+    var img = document.createElement("img");
+    img.src = "assets/bts/" + x.img + ".webp";
+    img.alt = x.alt;
+    img.loading = "lazy";
+    fig.appendChild(img);
+    btsGrid.appendChild(fig);
+  });
+
+  /* Lightbox */
+  var lightbox = document.getElementById("lightbox");
+  var lbIn = document.getElementById("lbIn");
+  var lbIndex = 0;
+  function visibleIndexes(){
+    var out = [];
+    pieceEls.forEach(function(el, i){ if (!el.classList.contains("hide")) out.push(i); });
+    return out;
+  }
+  function renderLightbox(){
+    var w = WORK[lbIndex];
+    lbIn.innerHTML = "";
+    if (w.video) {
+      var v = document.createElement("video");
+      v.src = "assets/work/" + w.video + ".mp4";
+      v.poster = "assets/work/" + w.img + ".webp";
+      v.controls = true;
+      v.autoplay = true;
+      v.playsInline = true;
+      v.setAttribute("aria-label", w.alt);
+      lbIn.appendChild(v);
+    } else {
+      var img = document.createElement("img");
+      img.src = "assets/work/" + w.img + ".webp";
+      img.alt = w.alt;
+      lbIn.appendChild(img);
+    }
+    var cap = document.createElement("div");
+    cap.className = "lb-cap";
+    cap.textContent = w.title;
+    var sub = document.createElement("span");
+    sub.textContent = CAT_LABEL[w.cat] + (w.featured ? " · Featured" : "");
+    cap.appendChild(sub);
+    lbIn.appendChild(cap);
+  }
+  function openLightbox(i){
+    lbIndex = i;
+    renderLightbox();
+    lightbox.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("lbClose").focus();
+  }
+  function closeLightbox(){
+    lightbox.classList.remove("open");
+    lbIn.innerHTML = "";
+    document.body.style.overflow = "";
+  }
+  function stepLightbox(dir){
+    var vis = visibleIndexes();
+    var pos = vis.indexOf(lbIndex);
+    if (pos < 0) pos = 0;
+    lbIndex = vis[(pos + dir + vis.length) % vis.length];
+    renderLightbox();
+  }
+  document.getElementById("lbClose").addEventListener("click", closeLightbox);
+  document.getElementById("lbPrev").addEventListener("click", function(){ stepLightbox(-1); });
+  document.getElementById("lbNext").addEventListener("click", function(){ stepLightbox(1); });
+  lightbox.addEventListener("click", function(ev){ if (ev.target === lightbox) closeLightbox(); });
+  document.addEventListener("keydown", function(ev){
+    if (!lightbox.classList.contains("open")) return;
+    if (ev.key === "Escape") closeLightbox();
+    if (ev.key === "ArrowLeft") stepLightbox(-1);
+    if (ev.key === "ArrowRight") stepLightbox(1);
+  });
+
+  /* Marquee */
+  var words = ["Cover Art","Animated Covers","Music Videos","DJ Loops","Visualizers","Character Design","AMV Edits","Lyric Videos","Release Promos"];
+  var track = document.getElementById("marquee");
+  var seq = words.map(function(w){ return "<span>" + w + " <b>✦</b></span>"; }).join("");
+  track.innerHTML = seq + seq;
+
+  /* Animated waveform */
+  var wave = document.getElementById("wave");
+  var bars = [];
+  for (var i = 0; i < 56; i++) {
+    var bar = document.createElement("i");
+    wave.appendChild(bar);
+    bars.push(bar);
+  }
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function drawWave(t){
+    for (var j = 0; j < bars.length; j++) {
+      var h = 34 + 30 * Math.sin(t / 480 + j * 0.42) * Math.sin(t / 1300 + j * 0.11)
+              + 22 * Math.sin(t / 260 + j * 0.9);
+      bars[j].style.height = Math.max(8, Math.min(100, h)) + "%";
+    }
+    if (!reduced) requestAnimationFrame(drawWave);
+  }
+  drawWave(0);
+
+  /* Reveal on scroll */
+  if ("IntersectionObserver" in window && !reduced) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* Booking form -> ready to send enquiry */
+  var form = document.getElementById("bookForm");
+  var box = document.getElementById("enquiryBox");
+  var text = document.getElementById("enquiryText");
+  var error = document.getElementById("formError");
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var d = new FormData(form);
+    var name = (d.get("name") || "").toString().trim();
+    var email = (d.get("email") || "").toString().trim();
+    if (!name || !email || email.indexOf("@") < 1) {
+      error.textContent = "Add your name and a valid email so I can reply to your enquiry.";
+      return;
+    }
+    error.textContent = "";
+    var lines = [
+      "VISUALS: new project enquiry",
+      "",
+      "Name: " + name,
+      "Email: " + email
+    ];
+    var handle = (d.get("handle") || "").toString().trim();
+    if (handle) lines.push("Handle: " + handle);
+    lines.push("Service: " + d.get("service"));
+    var song = (d.get("song") || "").toString().trim();
+    if (song) lines.push("Song: " + song);
+    var deadline = (d.get("deadline") || "").toString().trim();
+    if (deadline) lines.push("Deadline: " + deadline);
+    var budget = (d.get("budget") || "").toString().trim();
+    if (budget) lines.push("Budget: " + budget);
+    var msg = (d.get("message") || "").toString().trim();
+    if (msg) lines.push("", "About the track:", msg);
+    text.textContent = lines.join("\n");
+    box.classList.add("show");
+    document.getElementById("copyMsg").textContent = "";
+    box.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" });
+  });
+
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var msg = document.getElementById("copyMsg");
+    function done(){ msg.textContent = "Copied. Paste it into your DM."; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text.textContent).then(done, function(){
+        msg.textContent = "Copy didn't work here. Select the text above and copy it manually.";
+      });
+    } else {
+      msg.textContent = "Select the text above and copy it manually.";
+    }
+  });
+</script>
+</body>
 </html>
